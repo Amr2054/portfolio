@@ -7,13 +7,10 @@ import { Button } from '@/components/ui/button'
 import { Reveal } from './reveal'
 import { SectionHeading } from './section-heading'
 
+const EMAIL = 'amrahmedgohar205@gmail.com'
+
 const contactLinks = [
-  {
-    icon: Mail,
-    label: 'Email',
-    value: 'amrahmedgohar205@gmail.com',
-    href: 'mailto:amrahmedgohar205@gmail.com',
-  },
+  { icon: Mail, label: 'Email', value: EMAIL, href: `mailto:${EMAIL}` },
   {
     icon: LinkedinIcon,
     label: 'LinkedIn',
@@ -26,11 +23,21 @@ const contactLinks = [
 ]
 
 export function Contact() {
-  const [sent, setSent] = useState(false)
+  const [draftHref, setDraftHref] = useState<string | null>(null)
 
   function handleSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault()
-    setSent(true)
+    const data = new FormData(e.currentTarget)
+    const name = String(data.get('name') ?? '').trim()
+    const email = String(data.get('email') ?? '').trim()
+    const message = String(data.get('message') ?? '').trim()
+
+    const subject = `Portfolio enquiry from ${name}`
+    const body = `${message}\n\n\u2014\n${name}\n${email}`
+    const href = `mailto:${EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`
+
+    setDraftHref(href)
+    window.location.href = href
   }
 
   return (
@@ -77,11 +84,24 @@ export function Contact() {
         </Reveal>
 
         <Reveal delay={0.15}>
-          {sent ? (
+          {draftHref ? (
             <div className="flex h-full flex-col items-center justify-center gap-3 rounded-2xl border border-primary/25 bg-primary/5 p-10 text-center">
               <Send className="h-6 w-6 text-primary" aria-hidden="true" />
-              <p className="font-semibold">Message sent</p>
-              <p className="text-sm text-muted-foreground">Thanks for reaching out — I&apos;ll get back to you soon.</p>
+              <p className="font-semibold">Your email app should be opening</p>
+              <p className="text-sm text-muted-foreground">
+                Your message is waiting as a draft — hit send there and it reaches me.
+              </p>
+              <p className="text-sm text-muted-foreground">
+                Nothing opened?{' '}
+                <a href={draftHref} className="font-medium text-primary underline-offset-4 hover:underline">
+                  Try again
+                </a>{' '}
+                or write to{' '}
+                <a href={`mailto:${EMAIL}`} className="font-medium text-primary underline-offset-4 hover:underline">
+                  {EMAIL}
+                </a>
+                .
+              </p>
             </div>
           ) : (
             <form onSubmit={handleSubmit} className="flex flex-col gap-4">
@@ -123,6 +143,7 @@ export function Contact() {
                   name="message"
                   required
                   rows={5}
+                  maxLength={1200}
                   className="resize-none rounded-xl border border-input bg-card px-4 py-2.5 text-sm text-foreground placeholder:text-muted-foreground focus:ring-2 focus:ring-ring focus:outline-none"
                   placeholder="Tell me about your project or opportunity..."
                 />

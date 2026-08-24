@@ -64,7 +64,7 @@ export function Navbar() {
 
       <nav className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4" aria-label="Main navigation">
         <a href="#hero" className="font-heading text-lg font-semibold tracking-tight">
-          AH<span className="text-primary">.</span>
+          AMR<span className="text-primary">.</span>
         </a>
 
         <ul className="hidden items-center gap-1 md:flex">

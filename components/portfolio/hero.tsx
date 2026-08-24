@@ -7,7 +7,7 @@ import { asset } from '@/lib/asset'
 import { useRef } from 'react'
 import { Button, buttonVariants } from "@/components/ui/button"
 
-const roles = ['AI Engineer', 'Computer Vision & LLM Systems', 'Biomedical Engineering @ Cairo University']
+const roles = ['AI Engineer', 'Computer Vision & LLM Systems', 'Systems & Biomedical Engineering @ Cairo University']
 
 export function Hero() {
   const ref = useRef<HTMLElement>(null)

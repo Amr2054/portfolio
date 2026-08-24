@@ -25,34 +25,34 @@ const projects: Project[] = [
     title: 'Hierarchical Group Activity Recognition in Volleyball',
     description:
       'Reimplemented the CVPR 2016 paper in modern PyTorch, replacing the original AlexNet/Caffe stack with a ResNet50 + two-stage Person LSTM & Group BiLSTM pipeline that models both individual player actions and team-level dynamics from volleyball footage.',
-    image: '/images/project-vision.png',
+    // image: '/images/project-vision.png',
     stack: ['PyTorch', 'ResNet50', 'LSTM / BiLSTM', 'OpenCV'],
     metrics: '+9.95% over the published CVPR result · surpassed all 8 baselines',
-    github: 'https://github.com/Amr2054/Hierarchical-Deep-Temporal-Model-for-Group-Activity-Recognition',
+    github: 'https://github.com/Amr2054/Group-Activity-Recognition',
   },
   {
     title: 'LoRA-Based Domain Adaptation of UNETR++',
     description:
       'Engineered a Low-Rank Adaptation framework from scratch to transfer the deep spatial features of UNETR++ — a 42M-parameter Vision Transformer — into a data-scarce 3D segmentation domain without full fine-tuning.',
-    image: '/images/project-medical-imaging.png',
+    // image: '/images/project-medical-imaging.png',
     stack: ['PyTorch', 'Vision Transformers', 'LoRA / PEFT', '3D Segmentation'],
     metrics: '0.94 Mean Dice vs. 0.95 full fine-tune · 99.5% fewer trainable params (135k)',
-    github: 'https://github.com/Amr2054/UNETR-Finetune',
+    github: 'https://github.com/Amr2054/unetr-pp-PEFT',
   },
   {
     title: 'DocuQuery — Multi-LLM RAG Backend',
     description:
       'An asynchronous Retrieval-Augmented Generation backend for bilingual (Arabic/English) document intelligence: ingestion, semantic search, and grounded question answering with multi-provider vector database and LLM support.',
-    image: '/images/project-nlp.png',
+    // image: '/images/project-nlp.png',
     stack: ['FastAPI', 'LangChain', 'Qdrant / pgvector', 'PostgreSQL', 'Docker'],
     metrics: 'Bilingual AR/EN ingestion · OpenAI, Cohere & Ollama providers',
-    github: 'https://github.com/docu-query-org/docuquery',
+    github: 'https://github.com/Amr2054/docuquery',
   },
   {
     title: 'CancerScope — Explainable ML for Metastatic Tissue',
     description:
       'An automated ML pipeline that bypasses deep learning black boxes by extracting morphological, color, and textural features from histopathologic scans to identify metastatic tissue — every decision traceable to a named feature.',
-    image: '/images/project-biosignal.png',
+    // image: '/images/project-biosignal.png',
     stack: ['Python', 'OpenCV', 'Scikit-learn', 'GLCM · LBP · SFTA'],
     metrics: '0.9542 ROC AUC · fully interpretable feature set',
     github: 'https://github.com/Amr2054/Histopathologic-Cancer-Detection',

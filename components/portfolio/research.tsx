@@ -21,9 +21,9 @@ const interests = [
   { icon: Braces, title: 'Large Language Models', text: 'Grounded, domain-adapted LLMs for specialized knowledge.' },
   { icon: Gauge, title: 'Efficient Deep Learning', text: 'Doing more with less compute, data, and energy.' },
   { icon: Minimize2, title: 'Model Optimization & Quantization', text: 'Compressing networks without losing what matters.' },
-  { icon: Cpu, title: 'Edge AI', text: 'Intelligence that runs where the data is — on-device.' },
+  // { icon: Cpu, title: 'Edge AI', text: 'Intelligence that runs where the data is — on-device.' },
   { icon: Workflow, title: 'MLOps', text: 'Reliable pipelines from experiment to production.' },
-  { icon: Activity, title: 'Biosignal Intelligence', text: 'Learning from the body\u2019s own signals in real time.' },
+  // { icon: Activity, title: 'Biosignal Intelligence', text: 'Learning from the body\u2019s own signals in real time.' },
 ]
 
 export function Research() {

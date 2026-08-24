@@ -20,8 +20,8 @@ const coursework = [
 const highlights = [
   'GPA: 3.88 / 4.00',
   'Focus: Deep Learning, Artificial Intelligence, Computer Vision',
-  'Surpassed a published CVPR 2016 benchmark by +9.95% in a course-driven reimplementation',
-  'Ongoing research collaboration with teaching assistants at a German university',
+  // 'Surpassed a published CVPR 2016 benchmark by +9.95% in a course-driven reimplementation',
+  // 'Ongoing research collaboration with teaching assistants at a German university',
 ]
 
 export function Education() {
@@ -30,7 +30,7 @@ export function Education() {
       <SectionHeading
         eyebrow="Foundation"
         title="Education"
-        description="An engineering education built on mathematics, medicine, and machines."
+        description="An engineering education built on mathematics, medicine, and computer science — with a focus on deep learning, computer vision, and biomedical systems."
       />
 
       <div className="grid gap-6 lg:grid-cols-[1.2fr_1fr]">
