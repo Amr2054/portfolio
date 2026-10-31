@@ -19,8 +19,8 @@ export const metadata: Metadata = {
   description:
     'AI Engineer building research-grade deep learning models and production-grade RAG pipelines — computer vision, LLM/agentic systems, and medical imaging.',
   icons: {
-    icon: { url: asset('/icon.svg'), type: 'image/svg+xml' },
-    apple: asset('/apple-icon.png'),
+    icon: { url: asset('/Amr.jpg'), type: 'image/jpeg', sizes: '2000x2000' },
+    apple: { url: asset('/Amr.jpg'), sizes: '2000x2000' },
   },
 }
 
