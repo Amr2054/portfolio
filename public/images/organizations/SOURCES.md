@@ -1,9 +1,10 @@
 # Organization logos
 
-These local copies identify the organizations in the professional experience entries. Elevvo and DEPI content follows the academic CV; other retained entries come from the original portfolio. Logo colors are preserved.
+These local copies identify the organizations in the professional experience entries. Elevvo, Outlier, and DEPI content follows the academic CV; Summit follows the professional CV, and NAID is retained from the original portfolio. Logo colors are preserved.
 
 | File | Official website | Original image |
 | --- | --- | --- |
+| `outlier.svg` | [Outlier](https://outlier.ai/) | [Official favicon / brand symbol](https://framerusercontent.com/images/jmyE1tA0fo4HY3Y8PG7zYFmvNw.svg) |
 | `elevvo.svg` | [Elevvo](https://elevvo.tech/) | [Official favicon / brand symbol](https://elevvo.tech/assets/logo_favicon-C2u7wc10.svg) |
 | `depi.png` | [Digital Egypt Pioneers Initiative](https://depi.gov.eg/) | [Header logo](https://depi.gov.eg/assets/images/proAr.png) |
 | `naid.png` | [NAID](https://naid.gov.eg/en) | [Official logo](https://naid.gov.eg/public/photos/info-images/imgfile1637747487.png) |

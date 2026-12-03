@@ -342,7 +342,7 @@
 .readme-focus { font-size: 14px; line-height: 1.8; color: #a6b6cd; max-width: 440px; margin: 14px 0; }
 .readme-location { display: flex; align-items: center; gap: 7px; color: #93a8c5; font: 11px var(--mono); margin-top: 19px; }
 .readme-location svg { color: #f3a66c; }
-.readme-direct-links { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; border-top: 1px solid #273b575c; padding-top: 28px; margin-top: 30px; }
+.readme-direct-links { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; border-top: 1px solid #273b575c; padding-top: 28px; margin-top: 30px; }
 .readme-direct-links a { display: flex; align-items: center; justify-content: center; gap: 10px; padding: 14px 10px; min-height: 46px; font-size: 12px; background: #13243c6b; border: 1px solid #34527980; color: #d0e0f8; transition: background .15s, border-color .15s; }
 .readme-direct-links a:hover { background: #1c3b6480; border-color: #4d8fe9; }
 .readme-direct-links a > svg:last-child { margin-left: auto; color: #82a4d2; }
@@ -459,4 +459,9 @@
   .timeline-company { font-size: 13px; }
   .timeline-content h2 { font-size: 21px; }
   .timeline-content .experience-description { font-size: 13px; }
+}
+
+/* Keep both CV downloads readable as the document narrows. */
+@media (max-width: 1400px) {
+  .readme-direct-links { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }

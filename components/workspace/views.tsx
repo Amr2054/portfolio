@@ -44,7 +44,8 @@ function Readme({ navigate }: { navigate: Navigate }) {
         </div>
       </div>
       <nav className="readme-direct-links" aria-label="CV and social links">
-        <a className="readme-cv" href={asset('/Amr_Ahmed_CV.pdf')} download="Amr_Ahmed_CV.pdf"><Download size={17} aria-hidden="true" /><span>Download CV</span><ArrowUpRight size={14} aria-hidden="true" /></a>
+        <a className="readme-cv" href={asset('/Amr_Ahmed_CV.pdf')} download="Amr_Ahmed_CV.pdf" aria-label="Download professional CV"><Download size={17} aria-hidden="true" /><span>Professional CV</span><ArrowUpRight size={14} aria-hidden="true" /></a>
+        <a className="readme-cv" href={asset('/Amr_Ahmed_CV_academic.pdf')} download="Amr_Ahmed_CV_academic.pdf" aria-label="Download academic CV"><Download size={17} aria-hidden="true" /><span>Academic CV</span><ArrowUpRight size={14} aria-hidden="true" /></a>
         <a href={`https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(profile.email)}`} target="_blank" rel="noopener noreferrer"><Mail size={17} aria-hidden="true" /><span>Gmail</span><ArrowUpRight size={14} aria-hidden="true" /></a>
         <a href={profile.linkedin} target="_blank" rel="noopener noreferrer"><LinkedinIcon className="button-icon" /><span>LinkedIn</span><ArrowUpRight size={14} aria-hidden="true" /></a>
         <a href={profile.github} target="_blank" rel="noopener noreferrer"><GithubIcon className="button-icon" /><span>GitHub</span><ArrowUpRight size={14} aria-hidden="true" /></a>
@@ -103,7 +104,7 @@ function Skills() {
 }
 
 function Education() {
-  return <><Heading title="Education" description="An engineering education built on mathematics, medicine, and computer science — with a focus on deep learning, computer vision, and biomedical systems." /><section className="education-degree"><div className="education-date">Expected June 2027</div><h2>B.Sc. Systems and Biomedical Engineering</h2><p>Cairo University — Faculty of Engineering · Giza, Egypt</p><div className="academic-highlights"><h3 className="section-code-heading">Academic Highlights</h3>{academicHighlights.map(text => <p key={text}>{text}</p>)}</div></section><section className="coursework"><h2 className="section-code-heading"><span>→</span> Relevant Coursework</h2><Tags items={coursework} /></section></>
+  return <><Heading title="Education" description="An engineering education built on mathematics, medicine, and computer science — with a focus on deep learning, computer vision, and biomedical systems." /><section className="education-degree"><div className="education-date">Expected May 2027</div><h2>B.Sc. Systems and Biomedical Engineering</h2><p>Cairo University — Faculty of Engineering · Giza, Egypt</p><div className="academic-highlights"><h3 className="section-code-heading">Academic Highlights</h3>{academicHighlights.map(text => <p key={text}>{text}</p>)}</div></section><section className="coursework"><h2 className="section-code-heading"><span>→</span> Relevant Coursework</h2><Tags items={coursework} /></section></>
 }
 
 function ResearchInterests() {

@@ -7,7 +7,7 @@ export const projects: Project[] = [
     "filename": "cardiac_mri.py",
     "category": "Medical Imaging · Graduation Project",
     "title": "Diffusion-Based Pathology Synthesis for Enhanced Segmentation of LGE Cardiac MRI",
-    "description": "Combines mathematical simulation of lesion masks with diffusion-based image generation to create synthetic LGE cardiac MRI data, aiming to improve segmentation of myocardial infarction and no-reflow regions in the left ventricle. Investigating multi-class DDPM models, with segmentation-mask conditioning in the decoder using SDM alongside RePaint sampling, and a class-weighted CAMSE training loss to emphasize small, underrepresented no-reflow regions.",
+    "description": "Combines mathematical simulation of lesion masks with diffusion-based image generation to create synthetic LGE cardiac MRI data, aiming to improve segmentation of myocardial infarction and no-reflow regions in the left ventricle. Investigating multi-class DDPM models, with segmentation-mask conditioning in the decoder using SDM alongside RePaint sampling, and a class-weighted CAMSE training loss to emphasize small, underrepresented no-reflow regions. Developing an interactive web-based DICOM viewer for image visualization, segmentation overlays, and manual refinement.",
     "metrics": "GPU computing resources approved through MOHESR-HPC, Egypt",
     "stack": [
       "Diffusion Models",
@@ -36,14 +36,15 @@ export const projects: Project[] = [
   },
   {
     "title": "LoRA-Based Fine-Tuning of UNETR++",
-    "description": "Investigated parameter-efficient adaptation of a pretrained 3D UNETR++ model for spleen segmentation using 33 annotated CT volumes, without reproducing its original preprocessing pipeline. Implemented custom LoRA layers for fused-attention modules while keeping most pretrained parameters frozen; compared against full fine-tuning under the same preprocessing conditions.",
-    "metrics": "0.94 mean Dice vs. 0.95 full fine-tuning · 135K trainable parameters (0.31%)",
+    "description": "Investigated adaptation of a roughly 43M-parameter, Synapse-pretrained UNETR++ model, originally trained on 13 abdominal organs including the spleen, to MSD spleen CTs using a fixed MONAI preprocessing pipeline without the original preprocessing recipe. Implemented custom rank-8 LoRA adapters on qkvv, out_proj, and out_proj2, trained alongside three binary segmentation heads while freezing the backbone. Compared frozen inference, heads-only training, LoRA plus heads, and full fine-tuning using 28 training, 6 validation, and 7 held-out test patients.",
+    "metrics": "0.8012 held-out test Dice vs. 0.8301 full fine-tuning · 135.4K trainable parameters (0.31%) · 2.81 GiB less peak training memory",
     "github": "https://github.com/Amr2054/unetr-pp-PEFT",
     "stack": [
       "PyTorch",
-      "Vision Transformers",
+      "MONAI",
+      "UNETR++",
       "LoRA / PEFT",
-      "3D Segmentation"
+      "3D Medical Image Segmentation"
     ],
     "id": "unetr-lora",
     "filename": "unetr_lora.py",
@@ -107,50 +108,64 @@ export const skillCategories = [
     "title": "Programming",
     "skills": [
       "Python (primary)",
+      "SQL",
       "C",
-      "SQL"
+      "Java"
     ]
   },
   {
-    "title": "Deep Learning",
+    "title": "ML / Deep Learning",
     "skills": [
       "PyTorch",
+      "Scikit-learn",
       "CNNs",
       "RNNs / LSTMs",
       "Transformers",
-      "Vision Transformers",
-      "Diffusion Models",
-      "LoRA / PEFT"
+      "GenAI"
     ]
   },
   {
-    "title": "Computer Vision & ML",
+    "title": "Computer Vision",
     "skills": [
       "OpenCV",
       "MONAI",
-      "Scikit-learn",
       "TorchIO"
     ]
   },
   {
-    "title": "LLMs, RAG & Agents",
+    "title": "RAG Pipelines",
     "skills": [
-      "LangChain",
-      "LangGraph",
-      "OpenAI APIs",
-      "Ollama",
-      "Qdrant",
-      "FAISS",
-      "pgvector"
+      "Chunking Strategies",
+      "Text Embeddings",
+      "Vector Search"
     ]
   },
   {
-    "title": "Backend & Infrastructure",
+    "title": "Agentic AI",
     "skills": [
-      "FastAPI",
+      "LangGraph",
+      "LangChain",
+      "Tool-use"
+    ]
+  },
+  {
+    "title": "Databases",
+    "skills": [
       "PostgreSQL",
       "SQLite",
-      "REST APIs",
+      "Vector Databases"
+    ]
+  },
+  {
+    "title": "Backend & APIs",
+    "skills": [
+      "FastAPI",
+      "RESTful APIs"
+    ]
+  },
+  {
+    "title": "Development",
+    "skills": [
       "Docker",
       "Git / GitHub",
       "Linux"
@@ -166,7 +181,16 @@ export const professionalExperience = [
     logo: '/images/organizations/elevvo.svg',
     type: 'Remote · Internship',
     description:
-      'Built a Text-to-SQL agent using LangGraph and SQLite that grounds generation in database schemas, executes generated queries in a read-only environment, and uses database execution feedback to automatically detect and correct invalid SQL.',
+      'Built a Text-to-SQL agent using LangGraph and SQLite that reads database tables and columns, generates SQL from natural-language questions, and uses execution feedback to correct unsuccessful queries. Added read-only safeguards and checks to prevent unsafe queries and unsupported operations, and developed a Streamlit interface displaying generated SQL, query results, and correction history.',
+  },
+  {
+    period: 'Feb 2026 — Apr 2026',
+    role: 'Freelance AI Code & Response Evaluator',
+    org: 'Outlier',
+    logo: '/images/organizations/outlier.svg',
+    type: 'Remote · Freelance',
+    description:
+      'Reviewed, tested, and corrected AI-generated code across multiple programming languages, evaluating correctness and adherence to task-specific requirements. Wrote prompts based on detailed rubrics, evaluated and improved AI-generated responses, and performed video and audio annotation to support model training and evaluation.',
   },
   {
     period: 'Jul 2025 — Dec 2025',
@@ -193,7 +217,7 @@ export const professionalExperience = [
     logo: '/images/organizations/summit.png',
     type: 'Internship',
     description:
-      'Gained hands-on experience working with large-scale Oracle data systems using SQL.',
+      'Gained practical experience querying, retrieving, and manipulating data using SQL and Oracle Database. Practiced transaction management using COMMIT and ROLLBACK, joins, subqueries, and aggregate queries.',
   },
 ]
 
@@ -202,14 +226,15 @@ export const coursework = [
   'Machine Learning',
   'Data Structures & Algorithms',
   'Linear Algebra',
-  'Probability & Statistics',
+  'Biostatistics',
   'Medical Imaging',
   'Functional Neuroimaging',
 ]
 
 export const academicHighlights = [
-  'Cumulative GPA: 3.88 / 4.00',
-  'Expected graduation: June 2027',
+  'Academic standing: Distinction (cGPA equivalent 3.88 / 4.00)',
+  'Expected graduation: May 2027',
+  'IELTS: 7.5',
 ]
 
 export const researchInterests = [
@@ -236,8 +261,8 @@ export type Publication = {
 }
 export const publications: Publication[] = [
   {
-    title: 'Deep Learning Segmentation of Cardiac LGE-MRI Using Diffusion Data Augmentation',
-    authors: 'Amr Ahmed et al.',
+    title: 'Class-Aware Diffusion Synthesis for Improved Microvascular Obstruction Segmentation on LGE-MRI',
+    authors: 'Amr A. Gohar et al.',
     venue: '2027 ISMRM & ISMRT Annual Meeting · Submitted conference abstract',
     year: '2027',
     status: 'Under review',
@@ -250,7 +275,7 @@ export const researchExperience = [
     role: 'Undergraduate Research Project',
     collaborators: 'Cairo University, Faculty of Engineering · Supervisors: Dr. Khaled Z Abd-Elmoniem and Dr. Tamer Y Basha',
     period: '2026 — Present',
-    description: 'Combining mathematical simulation of lesion masks with diffusion-based image generation to create synthetic LGE cardiac MRI data for segmentation of myocardial infarction and no-reflow regions in the left ventricle. Investigating multi-class DDPM models focused on small, underrepresented no-reflow regions. Incorporated segmentation-mask conditioning into the decoder using SDM to guide pathology classes, complementing RePaint sampling for spatial control. Introduced CAMSE, a class-weighted training loss, to emphasize small no-reflow regions during image generation. The project has been approved for GPU computing resources through the Ministry of Higher Education and Scientific Research (MOHESR-HPC), Egypt.',
+    description: 'Combining mathematical simulation of lesion masks with diffusion-based image generation to create synthetic LGE cardiac MRI data for segmentation of myocardial infarction and no-reflow regions in the left ventricle. Investigating multi-class DDPM models focused on small, underrepresented no-reflow regions. Incorporated segmentation-mask conditioning into the decoder using SDM to guide pathology classes, complementing RePaint sampling for spatial control. Introduced CAMSE, a class-weighted training loss, to emphasize small no-reflow regions during image generation. Developing an interactive web-based DICOM viewer for image visualization, segmentation overlays, and manual refinement. The project has been approved for GPU computing resources through the Ministry of Higher Education and Scientific Research (MOHESR-HPC), Egypt.',
     projectId: 'cardiac-mri',
   },
 ]
